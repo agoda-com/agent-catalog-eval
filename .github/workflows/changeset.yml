@@ -33,6 +33,9 @@ jobs:
           cache-key: changeset
       - name: build
         run: pnpm build --filter='./packages/*'
+      # npm trusted publishing (OIDC) needs npm >= 11.5.1; Node 22 ships npm 10.
+      - name: npm 11 (trusted publishing)
+        run: npm install -g npm@^11.5.1
       - name: changesets
         id: changesets
         uses: changesets/action@v1
@@ -40,5 +43,4 @@ jobs:
           publish: pnpm changeset publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
